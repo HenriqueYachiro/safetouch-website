@@ -1,0 +1,30 @@
+{
+  "name": "safetouch-website",
+  "version": "1.0.0",
+  "description": "Site profissional do projeto SafeTouch - Sistema Biométrico Inteligente para MaiconSoft",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Static site - no build needed'",
+    "deploy": "echo 'Use deploy-instructions.md for deployment guide'"
+  },
+  "keywords": [
+    "safetouch",
+    "biometric",
+    "esp32",
+    "iot",
+    "access-control",
+    "tcc",
+    "maiconsoft"
+  ],
+  "author": "MaiconSoft Development Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/safetouch-website"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

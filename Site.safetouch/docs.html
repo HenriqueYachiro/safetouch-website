@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação Técnica - SafeTouch | MaiconSoft</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .docs-container {
+            max-width: 1000px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+        }
+        .docs-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .docs-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .docs-section {
+            margin-bottom: 2.5rem;
+        }
+        .docs-section h2 {
+            color: #2563eb;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .code-block {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .spec-card {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+        .spec-card h4 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        .back-home {
+            text-align: center;
+            margin: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-fingerprint"></i>
+                    <span>SafeTouch</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Voltar ao Site</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="docs-container">
+        <div class="docs-header">
+            <h1>Documentação Técnica - SafeTouch</h1>
+            <p>Especificações completas do sistema biométrico</p>
+        </div>
+
+        <div class="docs-content">
+            <div class="docs-section">
+                <h2><i class="fas fa-cogs"></i> Arquitetura do Sistema</h2>
+                <p>O SafeTouch utiliza uma arquitetura distribuída IoT com três camadas principais:</p>
+                
+                <div class="tech-specs">
+                    <div class="spec-card">
+                        <h4>Hardware Layer</h4>
+                        <ul>
+                            <li>ESP32 DevKit v1</li>
+                            <li>Sensor Biométrico Óptico</li>
+                            <li>Display OLED SSD1306</li>
+                            <li>Módulo Relé 5V</li>
+                            <li>Botão de Emergência</li>
+                        </ul>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Communication Layer</h4>
+                        <ul>
+                            <li>WiFi 802.11 b/g/n</li>
+                            <li>HTTP/REST API</li>
+                            <li>JSON Data Format</li>
+                            <li>Real-time Logging</li>
+                        </ul>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Software Layer</h4>
+                        <ul>
+                            <li>PHP 8.2 Backend</li>
+                            <li>MySQL 8.0 Database</li>
+                            <li>Apache HTTP Server</li>
+                            <li>Web Admin Interface</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-microchip"></i> Especificações Técnicas</h2>
+                
+                <h3>ESP32 DevKit</h3>
+                <div class="code-block">
+MCU: Xtensa® Dual-Core 32-bit LX6
+Clock: 240 MHz
+RAM: 520 KB SRAM
+Flash: 4MB
+WiFi: 802.11 b/g/n (2.4 GHz)
+GPIO: 30 pinos
+Tensão: 3.3V
+Consumo: ~160mA (modo ativo)
+                </div>
+
+                <h3>Sensor Biométrico</h3>
+                <div class="code-block">
+Tipo: Óptico Capacitivo
+Resolução: 500 DPI
+Área de Captura: 15.3mm x 18.2mm
+Velocidade: &lt; 1 segundo
+Capacidade: 1000+ templates
+Interface: UART TTL
+Taxa de Erro: &lt; 0.001%
+                </div>
+
+                <h3>Display OLED</h3>
+                <div class="code-block">
+Modelo: SSD1306
+Resolução: 128x64 pixels
+Tamanho: 0.96 polegadas
+Interface: I2C
+Tensão: 3.3V-5V
+Cores: Monocromático (Azul/Branco)
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-code"></i> Código Principal</h2>
+                
+                <h3>Configuração WiFi</h3>
+                <div class="code-block">
+const char* SSID     = "iPhone de Henrique";
+const char* PASSWORD = "safetouch";
+const char* SERVER   = "http://172.20.10.2/teste_safetouch";
+
+#define DISPOSITIVO_ID 9
+#define TEMPO_TRAVA_ABERTA 5000 // 5 segundos
+                </div>
+
+                <h3>Função de Verificação de Acesso</h3>
+                <div class="code-block">
+bool verificaAcesso(int id_biometria, int dispositivo_id, String &motivo) {
+    HTTPClient http;
+    String url = String(SERVER) + "/verifica_acesso.php?id_biometria=" 
+                + id_biometria + "&dispositivo_id=" + dispositivo_id;
+    
+    http.begin(url);
+    http.setTimeout(6000);
+    int httpCode = http.GET();
+    
+    if (httpCode == HTTP_CODE_OK) {
+        String payload = http.getString();
+        DynamicJsonDocument doc(256);
+        deserializeJson(doc, payload);
+        return doc["permitido"];
+    }
+    return false;
+}
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-database"></i> Estrutura do Banco</h2>
+                
+                <h3>Tabela: professores</h3>
+                <div class="code-block">
+CREATE TABLE professores (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome_professor VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    id_biometria INT NOT NULL,
+    data_cadastro DATE NOT NULL,
+    status_biometria ENUM('pendente','cadastrada','ativa','inativa'),
+    status_professor ENUM('ativo','inativo','licenca'),
+    observacoes TEXT
+);
+                </div>
+
+                <h3>Tabela: laboratorios</h3>
+                <div class="code-block">
+CREATE TABLE laboratorios (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome_laboratorio VARCHAR(100) NOT NULL,
+    uid_dispositivo VARCHAR(50) UNIQUE NOT NULL,
+    ip_dispositivo VARCHAR(15),
+    data_cadastro DATE NOT NULL,
+    status_laboratorio ENUM('ativo','inativo','manutencao'),
+    ultima_comunicacao TIMESTAMP
+);
+                </div>
+
+                <h3>Tabela: logs_acesso</h3>
+                <div class="code-block">
+CREATE TABLE logs_acesso (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    id_professor INT,
+    id_laboratorio INT,
+    data_acesso DATETIME,
+    tipo_acesso ENUM('autorizado','negado','manual'),
+    observacoes TEXT,
+    FOREIGN KEY (id_professor) REFERENCES professores(id),
+    FOREIGN KEY (id_laboratorio) REFERENCES laboratorios(id)
+);
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-api"></i> API Endpoints</h2>
+                
+                <h3>Verificar Acesso</h3>
+                <div class="code-block">
+GET /verifica_acesso.php?id_biometria=18&dispositivo_id=9
+
+Response:
+{
+    "permitido": true,
+    "motivo": "Acesso autorizado",
+    "professor": "João Silva",
+    "laboratorio": "Lab Informática"
+}
+                </div>
+
+                <h3>Buscar Próximo Usuário</h3>
+                <div class="code-block">
+GET /get_next_user.php
+
+Response:
+{
+    "status": "success",
+    "user_id": 18,
+    "user_name": "João Silva"
+}
+                </div>
+
+                <h3>Iniciar Cadastro Biométrico</h3>
+                <div class="code-block">
+GET /inicia_biometria.php?user_id=18
+
+Response:
+{
+    "status": "success",
+    "esp_response": "Cadastro iniciado"
+}
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-network-wired"></i> Configuração de Rede</h2>
+                
+                <div class="tech-specs">
+                    <div class="spec-card">
+                        <h4>ESP32</h4>
+                        <p><strong>IP:</strong> 172.20.10.4</p>
+                        <p><strong>Porta:</strong> 80</p>
+                        <p><strong>Protocolo:</strong> HTTP</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Servidor Web</h4>
+                        <p><strong>IP:</strong> 172.20.10.2</p>
+                        <p><strong>Porta:</strong> 80</p>
+                        <p><strong>Servidor:</strong> Apache/PHP</p>
+                    </div>
+                    <div class="spec-card">
+                        <h4>Banco de Dados</h4>
+                        <p><strong>Host:</strong> localhost</p>
+                        <p><strong>Porta:</strong> 3306</p>
+                        <p><strong>Engine:</strong> MySQL 8.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-shield-alt"></i> Segurança</h2>
+                
+                <h3>Medidas Implementadas</h3>
+                <ul>
+                    <li><strong>Timeout de Conexão:</strong> 6 segundos para requisições HTTP</li>
+                    <li><strong>Validation:</strong> Validação de entrada em todos os endpoints</li>
+                    <li><strong>SQL Injection:</strong> Prepared statements no PHP</li>
+                    <li><strong>Rate Limiting:</strong> Controle de tentativas por minuto</li>
+                    <li><strong>Logs de Auditoria:</strong> Registro completo de acessos</li>
+                    <li><strong>Backup Automático:</strong> Templates biométricos em banco</li>
+                </ul>
+
+                <h3>Considerações de Privacidade</h3>
+                <div class="code-block">
+• Templates biométricos são hash únicos, não imagens
+• Dados pessoais armazenados com criptografia
+• Logs automaticamente limpos após 90 dias
+• Acesso administrativo protegido por autenticação
+• Conformidade com LGPD para dados biométricos
+                </div>
+            </div>
+
+            <div class="docs-section">
+                <h2><i class="fas fa-tools"></i> Instalação e Configuração</h2>
+                
+                <h3>1. Hardware Assembly</h3>
+                <div class="code-block">
+ESP32 DevKit → Sensor Biométrico:
+- VCC → 3.3V
+- GND → GND  
+- TX → GPIO16 (RX2)
+- RX → GPIO17 (TX2)
+
+ESP32 → Display OLED:
+- VCC → 3.3V
+- GND → GND
+- SDA → GPIO21
+- SCL → GPIO22
+
+ESP32 → Relé:
+- VCC → 5V
+- GND → GND
+- IN → GPIO4
+                </div>
+
+                <h3>2. Software Setup</h3>
+                <div class="code-block">
+1. Arduino IDE com ESP32 board package
+2. Bibliotecas necessárias:
+   - WiFi.h
+   - HTTPClient.h  
+   - ArduinoJson.h
+   - Adafruit_Fingerprint.h
+   - Adafruit_SSD1306.h
+
+3. Upload do código SAFETOUCH.ino
+4. Configuração do servidor XAMPP
+5. Import do banco MySQL
+                </div>
+            </div>
+
+            <div class="back-home">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i>
+                    Voltar ao Site Principal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
